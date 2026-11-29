@@ -25,23 +25,8 @@ function cents(value: string) {
   return result;
 }
 async function request<T>(base: string, path: string, init?: RequestInit): Promise<T> {
-  const method = init?.method ?? 'GET';
-  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
-  if (hosted && ['POST', 'PUT', 'PATCH', 'DELETE'].includes(method.toUpperCase())) {
-    let key = sessionStorage.getItem('exchange-write-key');
-    if (!key) {
-      key = window.prompt('Enter the trading access key to make changes.');
-      if (!key) throw new Error('Trading action cancelled.');
-      sessionStorage.setItem('exchange-write-key', key);
-    }
-    headers['X-Exchange-Key'] = key;
-  }
-  const response = await fetch(base + path, { ...init, headers: { ...headers, ...init?.headers } });
+  const response = await fetch(base + path, { ...init, headers: { 'Content-Type': 'application/json', ...init?.headers } });
   if (!response.ok) {
-    if (hosted && response.status === 401) {
-      sessionStorage.removeItem('exchange-write-key');
-      throw new Error('Trading access key was not accepted. Please try again.');
-    }
     let detail = `${response.status} ${response.statusText}`;
     try { const body = await response.json(); detail = body.message || body.error || detail; } catch { /* response was not JSON */ }
     throw new Error(detail);
