@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: exchange-paper-trading
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile.render
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_USER
+        sync: false
+      - key: DATABASE_PASSWORD
+        sync: false
+      - key: EXCHANGE_HOSTED_REQUIRE_WRITE_KEY
+        value: "true"
+      - key: EXCHANGE_DEMO_ENABLED
+        value: "false"
+      - key: EXCHANGE_WRITE_KEY
+        sync: false

@@ -8,6 +8,6 @@ spring:
     username: ${DATABASE_USER:exchange}
     password: ${DATABASE_PASSWORD:exchange}
 server:
-  port: 8080
+  port: ${PORT:8080}
   error:
     include-message: always
